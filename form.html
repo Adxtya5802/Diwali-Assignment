@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration form validation
+
+    </title>
+    <style>
+
+    </style>
+</head>
+<body>
+    <h2>User Regisration Form</h2>
+    <form id="myForm" onsubmit="validateForm(event)">
+        <label for="firstName">First Name:</label>
+        <input id="firstName" type="text" required>
+        <span id="firstNameError" class="error"></span>
+
+         <label for="lastName">Last Name:</label>
+        <input id="lastName" type="text" required>
+        <span id="lastNameError" class="error"></span>
+
+         <label for="email">Email:</label>
+        <input id="email" type="email" required>
+        <span id="emailError" class="error"></span>
+
+         <label for="userId">User ID:</label>
+        <input id="userId" type="text" required>
+        <span id="userIdError" class="error"></span>
+
+         <label for="password">Password:</label>
+        <input id="password" type="password" required>
+        <span id="passwordError" class="error"></span>
+
+         <label for="confirmPasword">Confirm Password:</label>
+        <input id="confirmPassword" type="password" required>
+        <span id="confirmPasswordError" class="error"></span>
+
+     </form>
+
+
+     <script>
+        function validateForm(event){
+            event.preventDefault();
+            const errorFields = document.querySelectorAll(".error");
+            errorFlields.forEach(e => e.tectContext = "");
+
+            const firstName = document.getElementById("firstName").value.trim();
+            const lastName = document.getElementById("lastName").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const userId = document.getElementById("userId").value.trim();
+            const password = document.getElementById("password").value.trim();
+            const changePassword = document.getElementById("changePassword").value.trim();
+
+                let valid = true;
+                if(firstName === ""){
+                    document.getElementById("firstNameError").textContext =" First name is required";
+                    valid = false ;
+
+                }
+                 if(lastName=== ""){
+                    document.getElementById("lastNameError").textContext =" Last name is required";
+                    valid = false ;
+
+                }
+                const  emailPattern = /^[a-zA-Z0-9._%+_]+\.[a-zA-Z]{2,}$/            
+                if(!emailPattern.test(email)){
+                    document.getElementById("emailError").textContext =" Enter a valid email address";
+                    valid = false ;
+
+                }
+                 if(userId === ""){
+                    document.getElementById("userIdError").textContext ="UserID is required";
+                    valid = false ;
+
+                }
+                 if(password === ""){
+                    document.getElementById("passwordError").textContext =" Password is required";
+                    valid = false ;
+
+                }
+                 if(confirmPassword === ""){
+                    document.getElementById("confirmPasswordError").textContext =" Confirm your password";
+                    valid = false ;
+
+                }else if (password != confirmPassword){
+                    document.getElementById("confirmPasswordError").textContent ="Passwords do no match";
+                }
+                if(valid){
+                    alert("Form submitted successfully");
+                }
+
+        }
+     </script>
+    
+</body>
+</html>
